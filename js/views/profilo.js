@@ -1,7 +1,7 @@
-import * as C from '../core.js?v=1dd4c7e4';
-import { store, act, pref, wipe, canSignIn, signIn, signOut, cloudName, cloudPrivacy, canRemove, removeAccount, retry, joinLocal } from '../store.js?v=1dd4c7e4';
-import * as U from '../ui.js?v=1dd4c7e4';
-import { confirmBox } from '../dialogs.js?v=1dd4c7e4';
+import * as C from '../core.js?v=6244049e';
+import { store, act, pref, wipe, canSignIn, signIn, signOut, cloudName, cloudPrivacy, canRemove, removeAccount, retry, joinLocal } from '../store.js?v=6244049e';
+import * as U from '../ui.js?v=6244049e';
+import { confirmBox } from '../dialogs.js?v=6244049e';
 const { $, esc } = U;
 
 const WHY = {

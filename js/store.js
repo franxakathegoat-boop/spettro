@@ -1,7 +1,7 @@
 // Dati del giocatore: ogni modifica passa da act(), che aggiorna lo schermo subito e poi salva.
 // Con un account i dati vanno nel cloud (adattatore in cloud.js); senza, restano su questo dispositivo.
-import * as C from './core.js?v=6244049e';
-import { cloud } from './cloud.js?v=6244049e';
+import * as C from './core.js?v=c76a45d7';
+import { cloud } from './cloud.js?v=c76a45d7';
 
 const LS = 'spettro.v1', PEND = 'spettro.pend', PREF = 'spettro.pref';
 const ls = {
@@ -18,6 +18,7 @@ export const store = {
   sync: 'idle',          // idle | saving | saved | error
   user: null,            // {id, name, avatar}
   localLeft: null,       // dati rimasti sul dispositivo da unire all'account
+  refused: null,         // utente entrato, ma l'account non fa aprire i suoi dati
   players: null,         // giocatori pubblici: null = non disponibile
   prefs: { cat: 0, kind: 'c', track: 'lc', ...(ls.get(PREF) || {}) },
   t0: Date.now(),
@@ -123,7 +124,9 @@ async function flush() {
     }
   } finally { flushing = false; emit('sync'); }
 }
-export const retry = () => { tries = 0; store.sync = 'saving'; emit('sync'); flush(); };
+export const retry = () => {
+  if (store.refused) { store.mode = 'boot'; store.t0 = Date.now(); connect(store.refused); emit('mode'); return; }
+  tries = 0; store.sync = 'saving'; emit('sync'); flush(); };
 
 /* ---------- profilo pubblico ---------- */
 
@@ -152,7 +155,7 @@ function toLocal() {
 }
 
 function connect(user) {
-  store.user = user;
+  store.user = user; store.refused = null; store.slow = false;
   stopWatch?.(); stopPlayers?.();
   let first = true;
   const slow = setTimeout(() => { if (first) { store.slow = true; emit('sync'); } }, 10000);
@@ -184,7 +187,7 @@ function connect(user) {
     for (const d of dirty) { if (d === HEAD) Object.assign(s, { profile: store.state.profile, ghosts: store.state.ghosts, goals: store.state.goals, rivals: store.state.rivals }); else if (d === SES) s.sessions = store.state.sessions; else { const id = d.slice(2); if (store.state.tracks[id]) s.tracks[id] = store.state.tracks[id]; else delete s.tracks[id]; } }
     if (flushing) return;
     if (JSON.stringify(s) !== JSON.stringify(store.state)) { store.state = s; emit('data'); }
-  }, () => { clearTimeout(slow); if (first) { first = false; toLocal(); } else { store.sync = 'error'; emit('sync'); } });
+  }, () => { clearTimeout(slow); if (first) { first = false; if (cloud.signIn) store.refused = user; toLocal(); } else { store.sync = 'error'; emit('sync'); } });
   if (cloud.watchPlayers) stopPlayers = cloud.watchPlayers((list) => { store.players = list.map(cleanPlayer).filter(Boolean); emit('players'); }, () => { store.players = null; emit('players'); });
 }
 const cleanPlayer = (p) => { const d = C.decodeCode(p.code); return d.error ? null : { id: String(p.id), nick: String(p.nick || 'No name').slice(0, 24), code: p.code, avg: C.summary(d.state, 0).avg, n: C.summary(d.state, 0).n, d: typeof p.d === 'string' ? p.d.slice(0, 10) : '' }; };
@@ -204,12 +207,12 @@ export async function boot(saved) {
   try {
     await cloud.start({
       in: (user, { canPublish = false } = {}) => { store.canPublish = canPublish; store.mode = 'boot'; connect(user); },
-      out: () => { stopWatch?.(); stopPlayers?.(); stopWatch = stopPlayers = null; store.players = null; if (store.mode === 'cloud') { store.state = C.sanitize(ls.get(LS)); dirty.clear(); } store.mode = 'x'; toLocal(); emit('data'); },
+      out: () => { stopWatch?.(); stopPlayers?.(); stopWatch = stopPlayers = null; store.players = store.refused = null; if (store.mode === 'cloud') { store.state = C.sanitize(ls.get(LS)); dirty.clear(); } store.mode = 'x'; toLocal(); emit('data'); },
       none: () => toLocal(),
     });
   } catch { toLocal(); }
 }
-export const canSignIn = () => !!cloud.signIn && store.mode !== 'cloud';
+export const canSignIn = () => !!cloud.signIn && store.mode !== 'cloud' && !store.refused;
 export const signIn = () => cloud.signIn();
 export const signOut = () => cloud.signOut();
 export const cloudName = cloud.name;

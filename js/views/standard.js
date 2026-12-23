@@ -1,8 +1,8 @@
-import * as C from '../core.js?v=6244049e';
-import { TRACKS } from '../data.js?v=6244049e';
-import { store, pref } from '../store.js?v=6244049e';
-import * as U from '../ui.js?v=6244049e';
-import * as P from '../parts.js?v=6244049e';
+import * as C from '../core.js?v=c76a45d7';
+import { TRACKS } from '../data.js?v=c76a45d7';
+import { store, pref } from '../store.js?v=c76a45d7';
+import * as U from '../ui.js?v=c76a45d7';
+import * as P from '../parts.js?v=c76a45d7';
 const { $, $$ } = U;
 
 const st = { view: 'livello', lv: 13, sort: 'gioco', q: '', kind: 'c' };

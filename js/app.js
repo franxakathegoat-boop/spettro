@@ -1,27 +1,27 @@
 // Guscio dell'app: intestazione, menu, percorsi, tasti rapidi, aggiornamento delle pagine.
-import * as C from './core.js?v=6244049e';
-import { store, on, boot, demo, retry, joinLocal, canSignIn, cloudName } from './store.js?v=6244049e';
-import * as U from './ui.js?v=6244049e';
-import { initDialogs, open, openTime, openSearch } from './dialogs.js?v=6244049e';
-import { extras } from './cloud.js?v=6244049e';
-import plancia from './views/plancia.js?v=6244049e';
-import standard from './views/standard.js?v=6244049e';
-import { piste, pista } from './views/piste.js?v=6244049e';
-import pb from './views/pb.js?v=6244049e';
-import checklist from './views/checklist.js?v=6244049e';
-import ghost from './views/ghost.js?v=6244049e';
-import obiettivi, { pinGoal } from './views/obiettivi.js?v=6244049e';
-import calcolatore from './views/calcolatore.js?v=6244049e';
-import allenamento from './views/allenamento.js?v=6244049e';
-import statistiche from './views/statistiche.js?v=6244049e';
-import storico from './views/storico.js?v=6244049e';
-import trofei from './views/trofei.js?v=6244049e';
-import rivali from './views/rivali.js?v=6244049e';
-import carta from './views/carta.js?v=6244049e';
-import coach from './views/coach.js?v=6244049e';
-import importa from './views/importa.js?v=6244049e';
-import guida from './views/guida.js?v=6244049e';
-import profilo from './views/profilo.js?v=6244049e';
+import * as C from './core.js?v=c76a45d7';
+import { store, on, boot, demo, retry, joinLocal, canSignIn, cloudName } from './store.js?v=c76a45d7';
+import * as U from './ui.js?v=c76a45d7';
+import { initDialogs, open, openTime, openSearch } from './dialogs.js?v=c76a45d7';
+import { extras } from './cloud.js?v=c76a45d7';
+import plancia from './views/plancia.js?v=c76a45d7';
+import standard from './views/standard.js?v=c76a45d7';
+import { piste, pista } from './views/piste.js?v=c76a45d7';
+import pb from './views/pb.js?v=c76a45d7';
+import checklist from './views/checklist.js?v=c76a45d7';
+import ghost from './views/ghost.js?v=c76a45d7';
+import obiettivi, { pinGoal } from './views/obiettivi.js?v=c76a45d7';
+import calcolatore from './views/calcolatore.js?v=c76a45d7';
+import allenamento from './views/allenamento.js?v=c76a45d7';
+import statistiche from './views/statistiche.js?v=c76a45d7';
+import storico from './views/storico.js?v=c76a45d7';
+import trofei from './views/trofei.js?v=c76a45d7';
+import rivali from './views/rivali.js?v=c76a45d7';
+import carta from './views/carta.js?v=c76a45d7';
+import coach from './views/coach.js?v=c76a45d7';
+import importa from './views/importa.js?v=c76a45d7';
+import guida from './views/guida.js?v=c76a45d7';
+import profilo from './views/profilo.js?v=c76a45d7';
 
 const { $, $$, esc, icon } = U;
 const routes = { dashboard: plancia, standards: standard, tracks: piste, track: pista, pb, checklist, ghosts: ghost, goals: obiettivi, calculator: calcolatore, training: allenamento, stats: statistiche, history: storico, trophies: trofei, rivals: rivali, card: carta, coach, import: importa, guide: guida, profile: profilo };
@@ -61,7 +61,8 @@ function shell() {
   b.innerHTML = store.demo ? '<p><b>Sample data.</b> These are the real times of Nintendo\'s Expert Staff Ghosts.</p><button type="button" class="btn" data-demo-off>Back to mine</button>'
     : store.sync === 'error' ? `<p><b>Not saved.</b> ${store.syncCode === 'quota_exceeded' ? 'The storage of this site is full.' : 'The connection is not responding: your times stay here until it comes back.'}</p><button type="button" class="btn" data-retry>Try again</button>`
       : store.localLeft ? '<p>This device has times that are not in your account.</p><button type="button" class="pri" data-join="1">Merge them</button><button type="button" class="btn" data-join="">Leave them out</button>'
-        : store.mode === 'boot' && store.slow ? '<p>Your account is not responding yet. What you enter stays here and is merged as soon as it comes back.</p>' : '';
+        : store.refused ? '<p><b>Your account is not opening.</b> You are signed in, but for now your times stay on this device.</p><button type="button" class="btn" data-retry>Try again</button>'
+          : store.mode === 'boot' && store.slow ? '<p>Your account is not responding yet. What you enter stays here and is merged as soon as it comes back.</p>' : '';
   b.hidden = !b.innerHTML;
 }
 

@@ -1,8 +1,8 @@
 // Blocchi condivisi tra piu' pagine.
-import * as C from './core.js?v=6244049e';
-import { TRACKS, COUNTS } from './data.js?v=6244049e';
-import { store } from './store.js?v=6244049e';
-import * as U from './ui.js?v=6244049e';
+import * as C from './core.js?v=c76a45d7';
+import { TRACKS, COUNTS } from './data.js?v=c76a45d7';
+import { store } from './store.js?v=c76a45d7';
+import * as U from './ui.js?v=c76a45d7';
 
 export const wrOf = (t, cat, kind) => (kind === 'c' ? (t.wr[cat] || (cat === 1 ? null : t.wr[0]) || t.wr[0])[0] : null);
 

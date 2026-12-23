@@ -3,7 +3,7 @@
  "short_name": "Spettro",
  "lang": "en",
  "start_url": "./",
- "display": "standalone",
+ "display": "browser",
  "background_color": "#07080B",
  "theme_color": "#07080B",
  "icons": [

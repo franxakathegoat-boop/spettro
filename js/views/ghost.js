@@ -1,8 +1,8 @@
-import * as C from '../core.js?v=6244049e';
-import { TRACKS, STD } from '../data.js?v=6244049e';
-import { store, act } from '../store.js?v=6244049e';
-import * as U from '../ui.js?v=6244049e';
-import { openTime } from '../dialogs.js?v=6244049e';
+import * as C from '../core.js?v=c76a45d7';
+import { TRACKS, STD } from '../data.js?v=c76a45d7';
+import { store, act } from '../store.js?v=c76a45d7';
+import * as U from '../ui.js?v=c76a45d7';
+import { openTime } from '../dialogs.js?v=c76a45d7';
 const { $ } = U;
 let show = 'tutti';
 

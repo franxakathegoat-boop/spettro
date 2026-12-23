@@ -1,9 +1,9 @@
-import * as C from '../core.js?v=6244049e';
-import { TRACKS, STD } from '../data.js?v=6244049e';
-import { store, pref } from '../store.js?v=6244049e';
-import * as U from '../ui.js?v=6244049e';
-import * as P from '../parts.js?v=6244049e';
-import { readTime, saveTime } from '../dialogs.js?v=6244049e';
+import * as C from '../core.js?v=c76a45d7';
+import { TRACKS, STD } from '../data.js?v=c76a45d7';
+import { store, pref } from '../store.js?v=c76a45d7';
+import * as U from '../ui.js?v=c76a45d7';
+import * as P from '../parts.js?v=c76a45d7';
+import { readTime, saveTime } from '../dialogs.js?v=c76a45d7';
 const { $, $$ } = U;
 
 /** Strumento "che standard vale": usato qui e nel calcolatore. */

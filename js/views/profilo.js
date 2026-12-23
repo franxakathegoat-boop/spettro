@@ -1,7 +1,7 @@
-import * as C from '../core.js?v=6244049e';
-import { store, act, pref, wipe, canSignIn, signIn, signOut, cloudName, cloudPrivacy, canRemove, removeAccount, retry, joinLocal } from '../store.js?v=6244049e';
-import * as U from '../ui.js?v=6244049e';
-import { confirmBox } from '../dialogs.js?v=6244049e';
+import * as C from '../core.js?v=c76a45d7';
+import { store, act, pref, wipe, canSignIn, signIn, signOut, cloudName, cloudPrivacy, canRemove, removeAccount, retry, joinLocal } from '../store.js?v=c76a45d7';
+import * as U from '../ui.js?v=c76a45d7';
+import { confirmBox } from '../dialogs.js?v=c76a45d7';
 const { $, esc } = U;
 
 const WHY = {
@@ -10,9 +10,10 @@ const WHY = {
   'auth/operation-not-allowed': 'Google sign-in is not turned on for this site yet',
   'auth/configuration-not-found': 'Google sign-in is not turned on for this site yet',
   'auth/unauthorized-domain': 'This address is not authorized for Google sign-in yet',
+  'auth/popup-closed-by-user': 'You are not signed in yet. If the Google window closed by itself, open this page in Safari or Chrome and try again',
   'auth/user-mismatch': 'That is a different Google account: choose the one you are signed in with',
 };
-const quiet = (x) => /closed|cancel/i.test(x?.code || '');
+const quiet = (x) => /cancel/i.test(x?.code || ''), closed = (x) => /closed/.test(x?.code || '');
 
 export default {
   title: 'Profile',
@@ -21,7 +22,8 @@ export default {
       const u = store.user, n = C.summary(store.state, 0).n;
       if (store.mode === 'cloud') return `<div class="acc"><img src="${esc(u.avatar)}" alt="" width="56" height="56" referrerpolicy="no-referrer"><div><b>${esc(u.name || 'Your account')}</b><p>${store.sync === 'error' ? 'Latest changes not saved yet' : store.sync === 'saving' ? 'Saving' : `Saved to your ${cloudName} account: ${U.plural(n, 'time', 'times')}`}</p></div>${store.sync === 'error' ? '<button type="button" class="btn" data-retry>Try again</button>' : ''}${signOutBtn()}</div>`;
       if (store.mode === 'boot') return `<div class="acc"><span class="av">${U.icon('nuvola')}</span><div><b>Connecting your account</b><p>You can already use everything: what you enter now is merged later.</p></div></div>`;
-      return `<div class="acc"><span class="av">${U.icon('telefono')}</span><div><b>Data on this device</b><p>${store.readonly ? 'This account can view the site but cannot save to the cloud. ' : ''}Your times stay in this browser. ${canSignIn() ? 'Sign in to find them anywhere.' : 'To take them elsewhere, use the backup or your code.'}</p></div>${canSignIn() ? `<button type="button" class="pri" data-in>Sign in with ${cloudName}</button>` : '<a class="btn" href="#import">Make a backup</a>'}</div>${canSignIn() && cloudPrivacy ? `<p class="hint">Google shares your name, email address and photo with this site. <a href="${cloudPrivacy}">Privacy</a></p>` : ''}`;
+      if (store.refused) return `<div class="acc"><span class="av">${U.icon('telefono')}</span><div><b>${esc(store.refused.name || 'Your account')}</b><p>You are signed in, but the site could not open the times in your account. What you enter stays on this device and is merged when it works again.</p></div><button type="button" class="pri" data-retry>Try again</button>${signOutBtn()}</div>`;
+      return `<div class="acc"><span class="av">${U.icon('telefono')}</span><div><b>Data on this device</b><p>${store.readonly ? 'This account can view the site but cannot save to the cloud. ' : ''}Your times stay in this browser. ${canSignIn() ? 'Sign in to find them anywhere.' : 'To take them elsewhere, use the backup or your code.'}</p></div>${canSignIn() ? `<button type="button" class="pri" data-in>Sign in with ${cloudName}</button>` : '<a class="btn" href="#import">Make a backup</a>'}</div>${canSignIn() && cloudPrivacy ? `<p class="hint">Google shares your name, email address and photo with this site. <a href="${cloudPrivacy}">Privacy</a></p>${navigator.standalone ? '<p class="hint">You opened the site from the Home Screen. If Google does not bring you back here, use it in Safari.</p>' : ''}` : ''}`;
     };
     const signOutBtn = () => (cloudName === 'Google' ? '<button type="button" class="btn" data-out>Sign out</button>' : '');
     const p = store.state.profile, inp = (id, label, v, extra = '') => `<label class="f"><span>${label}</span><input id="pf-${id}" data-p="${id}" value="${esc(v || '')}" autocomplete="off" ${extra}></label>`;
@@ -45,9 +47,9 @@ export default {
     };
     el.onclick = async (e) => {
       const b = e.target.closest('button'); if (!b) return;
-      if (b.dataset.seg === 'lang') { U.names.lang = b.dataset.v; U.press(el, 'lang', b.dataset.v); act({ type: 'profile', patch: { names: b.dataset.v === 'it' ? 'it' : null } }); } else if (b.dataset.seg === 'cat') { pref({ cat: +b.dataset.v }); U.press(el, 'cat', b.dataset.v); } else if (b.dataset.in != null) { try { await signIn(); } catch (x) { if (!quiet(x)) U.toast(WHY[x?.code] || 'Sign-in did not work: try again', { bad: true, ms: 8000 }); } } else if (b.dataset.out != null) signOut();
+      if (b.dataset.seg === 'lang') { U.names.lang = b.dataset.v; U.press(el, 'lang', b.dataset.v); act({ type: 'profile', patch: { names: b.dataset.v === 'it' ? 'it' : null } }); } else if (b.dataset.seg === 'cat') { pref({ cat: +b.dataset.v }); U.press(el, 'cat', b.dataset.v); } else if (b.dataset.in != null) { try { await signIn(); } catch (x) { if (!quiet(x)) U.toast(WHY[x?.code] || 'Sign-in did not work: try again', { bad: !closed(x), ms: 9000 }); } } else if (b.dataset.out != null) signOut();
       else if (b.dataset.retry != null) retry(); else if (b.dataset.join != null) { joinLocal(!!b.dataset.join); $('#pf-j', el)?.remove(); } else if (b.dataset.wipe != null && await confirmBox('Delete everything?', 'Your PBs, history, notes, goals, sessions and profile will be deleted, from your account too. Make a backup first if you want to keep them.', 'Delete everything', true)) { const undo = await wipe(); U.toast('Everything deleted', { undo, ms: 12000 }); }
-      else if (b.dataset.gone != null && await confirmBox('Delete your account?', 'Your times, your profile and your sign-in will be deleted from this site for good. Make a backup first if you want to keep your times. Google may ask you to sign in once more.', 'Delete my account', true)) { try { await removeAccount(); U.toast('Account deleted'); } catch (x) { if (!quiet(x)) U.toast(WHY[x?.code] || 'The account could not be deleted: try again', { bad: true, ms: 8000 }); } }
+      else if (b.dataset.gone != null && await confirmBox('Delete your account?', 'Your times, your profile and your sign-in will be deleted from this site for good. Make a backup first if you want to keep your times. Google may ask you to sign in once more.', 'Delete my account', true)) { try { await removeAccount(); U.toast('Account deleted'); } catch (x) { if (!quiet(x)) U.toast(closed(x) ? 'Nothing was deleted: the Google window was closed' : WHY[x?.code] || 'The account could not be deleted: try again', { bad: !closed(x), ms: 8000 }); } }
     };
     return { update: (w) => { if (w === 'data' || w === 'sync' || w === 'mode') { $('#pf-a', el).innerHTML = acc(); pub(); gone(); if (w === 'mode' && !el.contains(document.activeElement)) return false; } return true; } };
   },

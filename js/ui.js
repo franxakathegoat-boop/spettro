@@ -1,6 +1,6 @@
 // Pezzi di interfaccia riusati da tutte le pagine: icone, strisce, spettro grande, etichette, date.
-import * as C from './core.js?v=a0ebcab8';
-import { TRACKS } from './data.js?v=a0ebcab8';
+import * as C from './core.js?v=1dd4c7e4';
+import { TRACKS } from './data.js?v=1dd4c7e4';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 export const $ = (s, el = document) => el.querySelector(s);

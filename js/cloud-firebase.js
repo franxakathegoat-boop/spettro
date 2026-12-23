@@ -1,7 +1,7 @@
 // Account con Google sul tuo dominio: accesso con Firebase Authentication, dati in Cloud Firestore.
 // Ogni giocatore legge e scrive solo utenti/<id>/dati (vedi firestore.rules).
 // La classifica e' in giocatori/<id>: la leggono tutti, ognuno scrive solo la propria riga.
-import { firebaseConfig } from './firebase-config.js?v=a0ebcab8';
+import { firebaseConfig } from './firebase-config.js?v=1dd4c7e4';
 
 const V = '13.5.0', CDN = `https://www.gstatic.com/firebasejs/${V}/`;
 const ready = !!firebaseConfig.apiKey && !/INCOLLA/.test(firebaseConfig.apiKey);

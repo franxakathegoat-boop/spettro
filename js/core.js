@@ -1,6 +1,6 @@
 // Motore di Spettro: tempi, standard, medie, obiettivi, ricerca, importazione, codice amico.
 // Nessun accesso alla pagina qui dentro: si prova con Node (test/core.test.mjs).
-import { TRACKS, STD, COUNTS } from './data.js?v=a0ebcab8';
+import { TRACKS, STD, COUNTS } from './data.js?v=1dd4c7e4';
 
 /* ---------- livelli ---------- */
 

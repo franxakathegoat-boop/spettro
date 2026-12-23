@@ -1,7 +1,7 @@
 // Dati del giocatore: ogni modifica passa da act(), che aggiorna lo schermo subito e poi salva.
 // Con un account i dati vanno nel cloud (adattatore in cloud.js); senza, restano su questo dispositivo.
-import * as C from './core.js?v=a0ebcab8';
-import { cloud } from './cloud.js?v=a0ebcab8';
+import * as C from './core.js?v=1dd4c7e4';
+import { cloud } from './cloud.js?v=1dd4c7e4';
 
 const LS = 'spettro.v1', PEND = 'spettro.pend', PREF = 'spettro.pref';
 const ls = {

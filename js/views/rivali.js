@@ -1,9 +1,9 @@
-import * as C from '../core.js?v=a0ebcab8';
-import { TRACKS } from '../data.js?v=a0ebcab8';
-import { store, act } from '../store.js?v=a0ebcab8';
-import * as U from '../ui.js?v=a0ebcab8';
-import * as P from '../parts.js?v=a0ebcab8';
-import { confirmBox } from '../dialogs.js?v=a0ebcab8';
+import * as C from '../core.js?v=1dd4c7e4';
+import { TRACKS } from '../data.js?v=1dd4c7e4';
+import { store, act } from '../store.js?v=1dd4c7e4';
+import * as U from '../ui.js?v=1dd4c7e4';
+import * as P from '../parts.js?v=1dd4c7e4';
+import { confirmBox } from '../dialogs.js?v=1dd4c7e4';
 const { $, esc } = U;
 const st = { opp: 'esperti', lv: 16, kind: 'c', sort: 'gioco' };
 

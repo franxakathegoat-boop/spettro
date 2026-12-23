@@ -1,10 +1,10 @@
-import * as C from '../core.js?v=a0ebcab8';
-import { TRACKS, META, TOP } from '../data.js?v=a0ebcab8';
-import { REGOLE } from '../regole.js?v=a0ebcab8';
-import { store, pref, act } from '../store.js?v=a0ebcab8';
-import * as U from '../ui.js?v=a0ebcab8';
-import * as P from '../parts.js?v=a0ebcab8';
-import { openTime, confirmBox, saveTime } from '../dialogs.js?v=a0ebcab8';
+import * as C from '../core.js?v=1dd4c7e4';
+import { TRACKS, META, TOP } from '../data.js?v=1dd4c7e4';
+import { REGOLE } from '../regole.js?v=1dd4c7e4';
+import { store, pref, act } from '../store.js?v=1dd4c7e4';
+import * as U from '../ui.js?v=1dd4c7e4';
+import * as P from '../parts.js?v=1dd4c7e4';
+import { openTime, confirmBox, saveTime } from '../dialogs.js?v=1dd4c7e4';
 const { $, $$, esc } = U;
 
 export const piste = {
